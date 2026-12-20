@@ -11,11 +11,11 @@
       box/.style={draw, rounded corners=1.5pt, align=center, minimum width=7.4cm, inner sep=3pt},
       arr/.style={-{Latex}, thick}]
     \node[box] (a) {Обучение базовой политики PPO на $\mathcal{S}_\pi$,\\контрольные точки $\pi_{c}$ разных уровней};
-    \node[box, below=4mm of a] (b) {Запуски $\pi_{c}$ на $\mathcal{S}_g$: доли неудач $\hat{F}(s, c)$};
-    \node[box, below=4mm of b] (c) {Признаки формы $\mathbf{x}(s)$ и обучение модели прогноза $g_\phi$};
+    \node[box, below=4mm of a] (b) {Запуски $\pi_{c}$ на $\mathcal{S}_g$: исходы эпизодов и доли неудач $\hat{F}(s, c)$};
+    \node[box, below=4mm of b] (c) {Признаки формы $\mathbf{x}(s)$, параметры цели $\mathbf{u}$;\\обучение моделей прогноза $g_\phi$ и $h_\psi$};
     \node[box, below=4mm of c] (d) {Проверка прогноза на $\mathcal{S}_t$: ROC-AUC, оценка Брайера, ECE};
-    \node[box, below=4mm of d] (e) {Учебный план: новая политика, выбор форм из $\mathcal{S}_\pi$ по $g_\phi$};
-    \node[box, below=4mm of e] (f) {Сравнение планов на $\mathcal{S}_t$};
+    \node[box, below=4mm of d] (e) {Учебный план: новая политика, выбор эпизода\\(форма и цель) из $k$ кандидатов по $h_\psi$};
+    \node[box, below=4mm of e] (f) {Сравнение со случайным выбором на $\mathcal{S}_t$:\\шаги до 45\% успехов, итоговая доля успехов};
     \draw[arr] (a) -- (b);
     \draw[arr] (b) -- (c);
     \draw[arr] (c) -- (d);
